@@ -1,34 +1,60 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
+import { gsap } from 'gsap'
+import LandingHero from './components/LandingHero.jsx'
+import Header from './components/Header.jsx'
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+  viewport: { once: true, margin: '-100px' },
+})
 
 function App() {
-  const [count, setCount] = useState(0)
+  const heroRef = useRef(null)
+  const headerRef = useRef(null)
+
+  useEffect(() => {
+    if (!heroRef.current) return
+    const ctx = gsap.context(() => {
+      gsap.from('[data-animate="stagger-fade"]', {
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.08,
+      })
+    }, heroRef)
+
+    // Header appear on mount
+    if (headerRef.current) {
+      gsap.from(headerRef.current, { y: -20, opacity: 0, duration: 0.6, ease: 'power3.out' })
+    }
+
+    return () => ctx.revert()
+  }, [])
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="relative min-h-screen bg-white text-neutral-900">
+      {/* Three vertical grid lines across the page background */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0.08)), linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0.08)), linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0.08))',
+          backgroundSize: '1px 100%, 1px 100%, 1px 100%',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: '25% 0, 50% 0, 75% 0',
+        }}
+      />
+
+      <div className="relative z-10">
+        <Header />
+        <LandingHero />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </div>
   )
 }
 
