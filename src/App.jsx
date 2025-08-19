@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import { gsap } from 'gsap'
 import LandingHero from './components/LandingHero.jsx'
 import Header from './components/Header.jsx'
+import ThreeBoxes from './components/3boxes.jsx'
+import ScrollingTextSection from './components/ScrollingTextSection.jsx'
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -53,6 +55,8 @@ function App() {
       <div className="relative z-10">
         <Header />
         <LandingHero />
+        <ThreeBoxes />
+        <ScrollingTextSection />
       </div>
     </div>
   )
